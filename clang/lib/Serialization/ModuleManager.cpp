@@ -15,6 +15,7 @@
 #include "clang/Basic/FileManager.h"
 #include "clang/Basic/LLVM.h"
 #include "clang/Lex/HeaderSearch.h"
+#include "clang/Lex/HeaderSearchOptions.h"
 #include "clang/Lex/ModuleMap.h"
 #include "clang/Serialization/GlobalModuleIndex.h"
 #include "clang/Serialization/InMemoryModuleCache.h"
@@ -129,7 +130,8 @@ AddModuleResult ModuleManager::addModule(
   AddModuleResult Result;
 
   uint64_t InputFilesValidationTimestamp = 0;
-  if (Type == MK_ImplicitModule)
+  if (Type == MK_ImplicitModule &&
+      HeaderSearchInfo.getHeaderSearchOpts().ModulesValidateOncePerBuildSession)
     InputFilesValidationTimestamp = ModCache.getModuleTimestamp(FileName);
 
   bool IgnoreModTime = Type == MK_ExplicitModule || Type == MK_PrebuiltModule;
